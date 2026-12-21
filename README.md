@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Ph4n70mC0de/Ph4n70mC0de/telemetry-assets/assets/github-stats.svg" alt="GitHub Stats &amp; Telemetry" width="100%" />
+  <img src="https://ph4n70mc0de.vercel.app/api/github-stats" alt="GitHub Stats &amp; Telemetry" width="100%" />
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Ph4n70mC0de/Ph4n70mC0de/telemetry-assets/assets/github-trophies.svg" alt="GitHub Trophies" width="100%" />
+  <img src="https://ph4n70mc0de.vercel.app/api/github-trophies" alt="GitHub Trophies" width="100%" />
 </p>
 
 <p align="center">
@@ -69,7 +69,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Ph4n70mC0de/Ph4n70mC0de/telemetry-assets/assets/contribution-graph.svg" alt="Contribution Graph — 3D Wave" width="100%" />
+  <img src="https://ph4n70mc0de.vercel.app/api/contribution-graph" alt="Contribution Graph — 3D Wave" width="100%" />
 </p>
 
 <p align="center">

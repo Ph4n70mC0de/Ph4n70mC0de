@@ -26,7 +26,11 @@ Protected files include:
   - assets/contribution-graph.svg
   - assets/current-focus.svg
   - assets/featured-projects.svg
+  - lib/telemetry.js
   - api/profile-views.js
+  - api/github-stats.js
+  - api/github-trophies.js
+  - api/contribution-graph.js
   - vercel.json
   - .gitignore
   - scripts/generate-telemetry.mjs
