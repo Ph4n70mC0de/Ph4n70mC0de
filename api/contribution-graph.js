@@ -11,14 +11,14 @@ const {
   collectTelemetry,
   renderContributionGraphSvg,
   assertValidSvg,
-  setEdgeCacheSvgHeaders,
+  setNoCacheSvgHeaders,
 } = require('../lib/telemetry');
 
 module.exports = async function handler(req, res) {
   const method = (req.method || 'GET').toUpperCase();
 
   if (method === 'HEAD') {
-    setEdgeCacheSvgHeaders(res);
+    setNoCacheSvgHeaders(res);
     return res.status(200).end();
   }
 
@@ -33,6 +33,6 @@ module.exports = async function handler(req, res) {
     useRemoteFallback: true,
   });
   const svg = assertValidSvg('contribution-graph.svg', renderContributionGraphSvg(data));
-  setEdgeCacheSvgHeaders(res);
+  setNoCacheSvgHeaders(res);
   return res.status(200).send(svg);
 };

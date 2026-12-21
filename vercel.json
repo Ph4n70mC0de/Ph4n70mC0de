@@ -36,7 +36,11 @@
       "source": "/api/github-stats",
       "headers": [
         { "key": "Content-Type", "value": "image/svg+xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300, stale-while-revalidate=1800" },
+        { "key": "Cache-Control", "value": "max-age=0, no-cache, no-store, must-revalidate" },
+        { "key": "CDN-Cache-Control", "value": "no-store" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "no-store" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     },
@@ -44,7 +48,11 @@
       "source": "/api/github-trophies",
       "headers": [
         { "key": "Content-Type", "value": "image/svg+xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300, stale-while-revalidate=1800" },
+        { "key": "Cache-Control", "value": "max-age=0, no-cache, no-store, must-revalidate" },
+        { "key": "CDN-Cache-Control", "value": "no-store" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "no-store" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     },
@@ -52,7 +60,11 @@
       "source": "/api/contribution-graph",
       "headers": [
         { "key": "Content-Type", "value": "image/svg+xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300, stale-while-revalidate=1800" },
+        { "key": "Cache-Control", "value": "max-age=0, no-cache, no-store, must-revalidate" },
+        { "key": "CDN-Cache-Control", "value": "no-store" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "no-store" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     }
