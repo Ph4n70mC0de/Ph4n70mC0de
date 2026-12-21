@@ -129,7 +129,7 @@
       <polygon points="435,10 495,10 475,52 415,52" fill="url(#sheenGrad)" class="sheen"/>
     </g>
     <polygon points="485,10 715,10 725,20 725,42 715,52 485,52 475,42 475,20" fill="none" stroke="url(#pillBorder)" stroke-width="1.5" filter="url(#glowSm)"/>
-    <text x="582" y="38" text-anchor="end" class="count-num" filter="url(#glowSm)">4,384</text>
+    <text x="582" y="38" text-anchor="end" class="count-num">4,384</text>
     <line x1="596" y1="20" x2="596" y2="42" stroke="#6d28d9" stroke-width="1.2"/>
     <text x="610" y="35" class="count-tag">VIEWS</text>
 

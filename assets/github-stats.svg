@@ -178,7 +178,7 @@
     <circle cx="492" cy="176" r="48" fill="none" stroke="url(#rankArc)" stroke-width="5" stroke-linecap="round"
       stroke-dasharray="301.59" stroke-dashoffset="126.67"
       transform="rotate(-90 492 176)" filter="url(#glowSm)"/>
-    <text x="492" y="187" text-anchor="middle" class="rank-letter" filter="url(#glowSm)">B</text>
+    <text x="492" y="187" text-anchor="middle" class="rank-letter">B</text>
     <text x="492" y="250" text-anchor="middle" class="rank-sub">RANK TIER</text>
 
     <!-- TOP-RIGHT: Streak Reactor Sub-Panel -->
@@ -188,7 +188,7 @@
     <rect x="630" y="101" width="516" height="1" fill="#6d28d9" opacity="0.5"/>
 
     <!-- Column 1: Total Contributions -->
-    <text x="704" y="170" text-anchor="middle" class="sk-num" filter="url(#glowSm)">1,136</text>
+    <text x="704" y="170" text-anchor="middle" class="sk-num">1,136</text>
     <text x="704" y="196" text-anchor="middle" class="sk-lbl">TOTAL CONTRIBS</text>
     <text x="704" y="218" text-anchor="middle" class="sk-date">Feb 6, 2025 - Present</text>
 
@@ -204,14 +204,14 @@
       <path d="M12 2 C14.8 6.5 18.5 8.8 18.5 13.5 C18.5 17.5 15.6 20.5 12 20.5 C8.4 20.5 5.5 17.5 5.5 13.5 C5.5 11.2 6.8 9.2 8.2 7.8 C8 9.6 8.9 10.6 9.8 10.6 C9.6 7.5 10.5 4.8 12 2 Z" fill="#38bdf8" filter="url(#glowSm)"/>
       <path d="M12 10.2 C13.5 12.2 14.8 13.5 14.8 15.5 C14.8 17.2 13.6 18.4 12 18.4 C10.4 18.4 9.2 17.2 9.2 15.5 C9.2 13.8 10.5 12.4 12 10.2 Z" fill="#e0f2fe"/>
     </g>
-    <text x="888" y="179" text-anchor="middle" class="sk-num-lg" filter="url(#glowSm)">1</text>
+    <text x="888" y="179" text-anchor="middle" class="sk-num-lg">1</text>
     <text x="888" y="236" text-anchor="middle" class="sk-lbl" fill="#38bdf8">CURRENT STREAK</text>
     <text x="888" y="253" text-anchor="middle" class="sk-date">Dec 21</text>
 
     <line x1="980" y1="118" x2="980" y2="252" stroke="#4c1d95" stroke-width="1" stroke-opacity="0.72"/>
 
     <!-- Column 3: Longest Streak -->
-    <text x="1072" y="170" text-anchor="middle" class="sk-num" filter="url(#glowSm)">8</text>
+    <text x="1072" y="170" text-anchor="middle" class="sk-num">8</text>
     <text x="1072" y="196" text-anchor="middle" class="sk-lbl">LONGEST STREAK</text>
     <text x="1072" y="218" text-anchor="middle" class="sk-date">May 11 - May 18</text>
 
