@@ -51,6 +51,7 @@ async function main() {
     baseCache: prevCache,
     needViews: true,
     needStats: true,
+    needProfileMeta: true,
     needLanguages: true,
     needStreak: true,
     needCalendar: true,

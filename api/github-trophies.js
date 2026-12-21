@@ -29,6 +29,7 @@ module.exports = async function handler(req, res) {
 
   const { data } = await collectTelemetry({
     needStats: true,
+    needProfileMeta: true,
     needStreak: true,
     needCalendar: true,
     useRemoteFallback: true,
