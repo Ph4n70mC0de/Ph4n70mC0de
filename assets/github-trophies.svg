@@ -123,7 +123,7 @@
       <!-- Progress Ring + Vector Icon -->
       <circle cx="87" cy="60" r="26" fill="#0a0317" stroke="#2e1065" stroke-width="3.6"/>
       <circle cx="87" cy="60" r="26" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"
-        stroke-dasharray="163.36" stroke-dashoffset="150.29" transform="rotate(-90 87 60)" filter="url(#glowSm)"/>
+        stroke-dasharray="163.36" stroke-dashoffset="158.46" transform="rotate(-90 87 60)" filter="url(#glowSm)"/>
       <g transform="translate(87, 60)"><circle cx="-7" cy="-7" r="2.6" fill="none" stroke="#38bdf8" stroke-width="1.8"/><circle cx="-7" cy="7" r="2.6" fill="none" stroke="#38bdf8" stroke-width="1.8"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="#38bdf8" stroke-width="1.8"/><line x1="-7" y1="-4.4" x2="-7" y2="4.4" stroke="#38bdf8" stroke-width="1.8"/><path d="M-4.4 -7 H3 Q7 -7 7 -3 V4.4" fill="none" stroke="#38bdf8" stroke-width="1.8"/></g>
 
       <!-- Rank Pill -->
@@ -136,7 +136,7 @@
 
       <!-- Mini Tier Progress Bar -->
       <rect x="18" y="162" width="138" height="4" rx="2" fill="#1a0b33"/>
-      <rect x="18" y="162" width="11" height="4" rx="2" fill="#38bdf8" filter="url(#glowSm)"/>
+      <rect x="18" y="162" width="4" height="4" rx="2" fill="#38bdf8" filter="url(#glowSm)"/>
     </g>
 
     <!-- Pod 02: COMMITS -->
@@ -158,7 +158,7 @@
 
       <text x="87" y="118" text-anchor="middle" class="pod-cat">COMMITS</text>
       <text x="87" y="135" text-anchor="middle" class="pod-title">ULTRA COMMITTER</text>
-      <text x="87" y="152" text-anchor="middle" class="pod-metric" fill="#a855f7">912 PT</text>
+      <text x="87" y="152" text-anchor="middle" class="pod-metric" fill="#a855f7">912 COMMITS</text>
 
       <!-- Mini Tier Progress Bar -->
       <rect x="18" y="162" width="138" height="4" rx="2" fill="#1a0b33"/>
