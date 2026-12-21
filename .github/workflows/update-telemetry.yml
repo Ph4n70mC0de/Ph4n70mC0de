@@ -1,0 +1,47 @@
+# Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved.
+# Proprietary telemetry automation workflow. Unauthorized copying, reuse, modification, or redistribution is strictly prohibited.
+# See LICENSE and NOTICE.md for full terms.
+
+name: Update Futuristic Profile Telemetry
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate futuristic HUD SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Ph4n70mC0de
+        run: node scripts/generate-telemetry.mjs
+
+      - name: Commit and push updated telemetry assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/telemetry-cache.json \
+                  assets/profile-views.svg \
+                  assets/github-stats.svg \
+                  assets/github-trophies.svg \
+                  assets/contribution-graph.svg
+          if git diff --cached --quiet; then
+            echo "No telemetry changes to commit."
+          else
+            git commit -m "chore(telemetry): refresh futuristic profile HUD SVGs"
+            git push
+          fi
