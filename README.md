@@ -9,8 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Ph4n70mC0de/Ph4n70mC0de/telemetry-assets/assets/profile-views.svg" alt="Profile Views" width="100%" />
-  <img src="https://komarev.com/ghpvc/?username=Ph4n70mC0de&style=pixel" alt="" width="1" height="1" />
+  <img src="https://ph4n70mc0de.vercel.app/api/profile-views" alt="Profile Views" width="100%" />
 </p>
 
 <p align="center">
