@@ -10,6 +10,7 @@
 const {
   collectTelemetry,
   renderContributionGraphSvg,
+  renderErrorSvg,
   assertValidSvg,
   setNoCacheSvgHeaders,
 } = require('../lib/telemetry');
@@ -27,12 +28,18 @@ module.exports = async function handler(req, res) {
     return res.status(405).send('Method Not Allowed');
   }
 
-  const { data } = await collectTelemetry({
-    needCalendar: true,
-    needStreak: true,
-    useRemoteFallback: true,
-  });
-  const svg = assertValidSvg('contribution-graph.svg', renderContributionGraphSvg(data));
-  setNoCacheSvgHeaders(res);
-  return res.status(200).send(svg);
+  try {
+    const { data } = await collectTelemetry({
+      needCalendar: true,
+      needStreak: true,
+      useRemoteFallback: true,
+    });
+    const svg = assertValidSvg('contribution-graph.svg', renderContributionGraphSvg(data));
+    setNoCacheSvgHeaders(res);
+    return res.status(200).send(svg);
+  } catch (err) {
+    console.error('[api/contribution-graph] Render failed:', err);
+    setNoCacheSvgHeaders(res);
+    return res.status(500).send(renderErrorSvg('TELEMETRY // TEMPORARILY UNAVAILABLE'));
+  }
 };

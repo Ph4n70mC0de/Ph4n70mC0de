@@ -10,6 +10,7 @@
 const {
   collectTelemetry,
   renderStatsSvg,
+  renderErrorSvg,
   assertValidSvg,
   setNoCacheSvgHeaders,
 } = require('../lib/telemetry');
@@ -27,14 +28,20 @@ module.exports = async function handler(req, res) {
     return res.status(405).send('Method Not Allowed');
   }
 
-  const { data } = await collectTelemetry({
-    needStats: true,
-    needLanguages: true,
-    needStreak: true,
-    needCalendar: true,
-    useRemoteFallback: true,
-  });
-  const svg = assertValidSvg('github-stats.svg', renderStatsSvg(data));
-  setNoCacheSvgHeaders(res);
-  return res.status(200).send(svg);
+  try {
+    const { data } = await collectTelemetry({
+      needStats: true,
+      needLanguages: true,
+      needStreak: true,
+      needCalendar: true,
+      useRemoteFallback: true,
+    });
+    const svg = assertValidSvg('github-stats.svg', renderStatsSvg(data));
+    setNoCacheSvgHeaders(res);
+    return res.status(200).send(svg);
+  } catch (err) {
+    console.error('[api/github-stats] Render failed:', err);
+    setNoCacheSvgHeaders(res);
+    return res.status(500).send(renderErrorSvg('TELEMETRY // TEMPORARILY UNAVAILABLE'));
+  }
 };

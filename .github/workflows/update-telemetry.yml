@@ -12,6 +12,7 @@ on:
     branches:
       - main
     paths:
+      - 'lib/telemetry.js'
       - 'scripts/generate-telemetry.mjs'
       - '.github/workflows/update-telemetry.yml'
 
