@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54" role="img" aria-label="04 // GitHub Trophies">
+  <title>04 // GitHub Trophies</title>
+  <defs>
+    <style>
+      .pulse { stroke-dasharray: 110 990; animation: flow 4.5s linear -0.8s infinite; }
+      .chev-1 { animation: chevGlow 1.8s ease-in-out 0s infinite; }
+      .chev-2 { animation: chevGlow 1.8s ease-in-out 0.22s infinite; }
+      .chev-3 { animation: chevGlow 1.8s ease-in-out 0.44s infinite; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      .eq-1 { transform-box: fill-box; transform-origin: bottom; animation: eq 1.1s ease-in-out 0.1s infinite; }
+      .eq-2 { transform-box: fill-box; transform-origin: bottom; animation: eq 0.9s ease-in-out 0.3s infinite; }
+      .eq-3 { transform-box: fill-box; transform-origin: bottom; animation: eq 1.2s ease-in-out 0s infinite; }
+      .eq-4 { transform-box: fill-box; transform-origin: bottom; animation: eq 0.85s ease-in-out 0.25s infinite; }
+      .lbl { font-family: 'Consolas', 'Courier New', monospace; font-size: 13.5px; font-weight: 700; letter-spacing: 2.8px; fill: #f3e8ff; }
+      .tag { font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 2px; fill: #c084fc; }
+      @keyframes flow { 0% { stroke-dashoffset: 1100; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+      @keyframes chevGlow { 0%, 100% { opacity: 0.45; } 40% { opacity: 1; } }
+      @keyframes blink { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      @keyframes eq { 0%, 100% { transform: scaleY(0.28); opacity: 0.5; } 50% { transform: scaleY(1); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#130628" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#070210" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#110524" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="chev" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.85"/><stop offset="45%" stop-color="#38bdf8" stop-opacity="0.72"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.1"/></linearGradient>
+    <filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <polygon points="16,3 1184,3 1198,17 1198,37 1184,51 16,51 2,37 2,17" fill="url(#bg)" stroke="#6d28d9" stroke-width="1.2"/>
+  <rect x="2" y="16" width="3.5" height="22" fill="#a855f7" filter="url(#g)"/>
+  <path d="M 24 3 L 1176 3" fill="none" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round" filter="url(#g)" class="pulse"/>
+  <g fill="url(#chev)">
+    <polygon points="32,20 42,20 34,34 24,34" class="chev-1"/>
+    <polygon points="48,20 58,20 50,34 40,34" class="chev-2"/>
+    <polygon points="64,20 74,20 66,34 56,34" class="chev-3"/>
+  </g>
+  <text x="88" y="32" class="lbl">04 // GITHUB TROPHIES</text>
+  <circle cx="1044" cy="27" r="3" fill="#c084fc" filter="url(#g)" class="dot"/>
+  <text x="1055" y="31" class="tag">RANKED</text>
+  <g fill="#a855f7">
+    <rect x="1140" y="21" width="3" height="12" rx="1" class="eq-1"/>
+    <rect x="1146" y="21" width="3" height="12" rx="1" fill="#38bdf8" class="eq-2"/>
+    <rect x="1152" y="21" width="3" height="12" rx="1" class="eq-3"/>
+    <rect x="1158" y="21" width="3" height="12" rx="1" fill="#38bdf8" class="eq-4"/>
+  </g>
+  <rect x="24" y="45" width="1152" height="1.4" fill="url(#bar)"/>
+</svg>
