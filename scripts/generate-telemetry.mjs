@@ -127,20 +127,41 @@ function extractSvgTexts(svg) {
   return out;
 }
 
-async function fetchText(url, options = {}) {
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchText(url, options = {}, retries = 1) {
   const headers = {
     'User-Agent': 'Ph4n70mC0de-Telemetry-Generator/1.0',
     ...(options.headers || {}),
   };
-  const res = await fetch(url, {
-    ...options,
-    headers,
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url}`);
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        ...options,
+        headers,
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status} for ${url}`);
+        if ((res.status >= 500 || res.status === 429) && attempt < retries) {
+          lastErr = err;
+          await sleep(2000);
+          continue;
+        }
+        throw err;
+      }
+      return res.text();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries) {
+        await sleep(2000);
+        continue;
+      }
+      throw lastErr;
+    }
   }
-  return res.text();
+  throw lastErr;
 }
 
 async function fetchJson(url, options = {}) {
@@ -198,9 +219,17 @@ async function fetchGitHubGraphQL() {
         name
         createdAt
         followers { totalCount }
-        repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) {
+        repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
           totalCount
-          nodes { stargazerCount }
+          nodes {
+            stargazerCount
+            languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+              edges {
+                size
+                node { name }
+              }
+            }
+          }
         }
         allRepos: repositories(ownerAffiliations: OWNER, first: 1) {
           totalCount
@@ -240,7 +269,26 @@ async function fetchGitHubGraphQL() {
   }
   const u = json.data?.user;
   if (!u) return null;
-  const stars = (u.repositories?.nodes || []).reduce((s, r) => s + (r.stargazerCount || 0), 0);
+  const repoNodes = u.repositories?.nodes || [];
+  const stars = repoNodes.reduce((s, r) => s + (r.stargazerCount || 0), 0);
+  const langBytes = new Map();
+  let totalBytes = 0;
+  for (const repo of repoNodes) {
+    for (const edge of repo.languages?.edges || []) {
+      const name = edge?.node?.name;
+      const size = Number(edge?.size || 0);
+      if (name && size > 0) {
+        langBytes.set(name, (langBytes.get(name) || 0) + size);
+        totalBytes += size;
+      }
+    }
+  }
+  const languages = totalBytes > 0
+    ? [...langBytes.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([name, size]) => ({ name, pct: Number(((size / totalBytes) * 100).toFixed(2)) }))
+    : [];
   const cc = u.contributionsCollection || {};
   const days = [];
   for (const w of cc.contributionCalendar?.weeks || []) {
@@ -265,6 +313,7 @@ async function fetchGitHubGraphQL() {
     commits: (cc.totalCommitContributions || 0) + (cc.restrictedContributionsCount || 0),
     calendarDays: days,
     yearTotal: cc.contributionCalendar?.totalContributions ?? null,
+    languages,
   };
 }
 
@@ -272,6 +321,7 @@ async function fetchGitHubRest() {
   const headers = TOKEN ? { Authorization: `bearer ${TOKEN}` } : {};
   const user = await fetchJson(`https://api.github.com/users/${encodeURIComponent(USERNAME)}`, { headers });
   let stars = null;
+  let languages = [];
   try {
     const repos = await fetchJson(
       `https://api.github.com/users/${encodeURIComponent(USERNAME)}/repos?per_page=100`,
@@ -279,6 +329,20 @@ async function fetchGitHubRest() {
     );
     if (Array.isArray(repos)) {
       stars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+      const langCounts = new Map();
+      let totalTagged = 0;
+      for (const r of repos) {
+        if (!r.fork && r.language) {
+          langCounts.set(r.language, (langCounts.get(r.language) || 0) + 1);
+          totalTagged++;
+        }
+      }
+      if (totalTagged > 0) {
+        languages = [...langCounts.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8)
+          .map(([name, count]) => ({ name, pct: Number(((count / totalTagged) * 100).toFixed(2)) }));
+      }
     }
   } catch {
     // Non-fatal
@@ -289,6 +353,7 @@ async function fetchGitHubRest() {
     followers: typeof user.followers === 'number' ? user.followers : null,
     repos: typeof user.public_repos === 'number' ? user.public_repos : null,
     stars,
+    languages,
   };
 }
 
@@ -337,6 +402,37 @@ function rankToPercent(rank) {
     C: 32,
   };
   return map[String(rank || '').trim().toUpperCase()] ?? 55;
+}
+
+function computeFallbackRank(stats) {
+  const score =
+    Math.min(1, (stats.commits || 0) / 1000) * 35 +
+    Math.min(1, (stats.prs || 0) / 250) * 25 +
+    Math.min(1, (stats.stars || 0) / 100) * 20 +
+    Math.min(1, (stats.followers || 0) / 50) * 12 +
+    Math.min(1, (stats.issues || 0) / 50) * 8;
+  const rank =
+    score >= 90 ? 'S' :
+    score >= 78 ? 'A+' :
+    score >= 66 ? 'A' :
+    score >= 54 ? 'B+' :
+    score >= 42 ? 'B' :
+    score >= 28 ? 'C+' : 'C';
+  return { rank, rankPercent: Math.max(25, Math.min(96, Math.round(score))) };
+}
+
+function assertValidSvg(name, svg) {
+  const trimmed = String(svg || '').trim();
+  if (
+    !trimmed.startsWith('<?xml') ||
+    !trimmed.includes('<svg') ||
+    !trimmed.endsWith('</svg>') ||
+    /<script\b/i.test(trimmed) ||
+    /<foreignObject\b/i.test(trimmed)
+  ) {
+    throw new Error(`SVG integrity check failed for ${name}`);
+  }
+  return svg;
 }
 
 async function fetchExtendedStats() {
@@ -1483,9 +1579,25 @@ ${buildMetadata('06 // Contribution Graph — 3D Wave')}
 `;
 }
 
+function maxDefined(...values) {
+  const nums = values.filter((v) => typeof v === 'number' && Number.isFinite(v));
+  return nums.length ? Math.max(...nums) : undefined;
+}
+
+function telemetrySnapshot(d) {
+  return JSON.stringify({
+    profileViews: d.profileViews,
+    stats: d.stats,
+    streak: d.streak,
+    languages: d.languages,
+    calendar: d.calendar,
+  });
+}
+
 async function main() {
-  const data = await readCache();
-  let liveSuccesses = 0;
+  const prevCache = await readCache();
+  const data = structuredClone(prevCache);
+  const sourceStatus = {};
 
   const [viewsRes, gqlRes, restRes, contribRes, extStatsRes, langsRes, streakRes] = await Promise.allSettled([
     fetchProfileViews(),
@@ -1497,134 +1609,194 @@ async function main() {
     fetchStreakStats(),
   ]);
 
-  if (viewsRes.status === 'fulfilled' && viewsRes.value) {
-    data.profileViews = Math.max(data.profileViews || 0, viewsRes.value);
-    liveSuccesses++;
-  } else if (viewsRes.status === 'rejected') {
-    console.warn('[views] fallback to cache:', viewsRes.reason?.message);
+  const g = gqlRes.status === 'fulfilled' ? gqlRes.value : null;
+  const r = restRes.status === 'fulfilled' ? restRes.value : null;
+  const c = contribRes.status === 'fulfilled' ? contribRes.value : null;
+  const e = extStatsRes.status === 'fulfilled' ? extStatsRes.value : null;
+  const l = langsRes.status === 'fulfilled' ? langsRes.value : null;
+  const s = streakRes.status === 'fulfilled' ? streakRes.value : null;
+
+  // Profile Views (live value replaces cache when > 0)
+  if (viewsRes.status === 'fulfilled' && typeof viewsRes.value === 'number' && viewsRes.value > 0) {
+    data.profileViews = viewsRes.value;
+    sourceStatus.views = 'LIVE';
+  } else {
+    sourceStatus.views = viewsRes.status === 'rejected' ? `CACHE (${viewsRes.reason?.message})` : 'CACHE (empty)';
   }
 
-  if (gqlRes.status === 'fulfilled' && gqlRes.value) {
-    const g = gqlRes.value;
-    data.name = g.name || data.name;
-    if (g.followers !== null) data.stats.followers = g.followers;
-    if (g.repos !== null) data.stats.repos = Math.max(data.stats.repos || 0, g.repos);
-    if (g.stars !== null) data.stats.stars = Math.max(data.stats.stars || 0, g.stars);
-    if (g.prs !== null) data.stats.prs = Math.max(data.stats.prs || 0, g.prs);
-    if (g.issues !== null) data.stats.issues = Math.max(data.stats.issues || 0, g.issues);
-    if (g.contributedTo !== null) data.stats.contributedTo = Math.max(data.stats.contributedTo || 0, g.contributedTo);
-    if (g.commits) data.stats.commits = Math.max(data.stats.commits || 0, g.commits);
-    if (g.calendarDays?.length) {
-      data.calendar.days = g.calendarDays;
-      if (g.yearTotal !== null) data.calendar.yearTotal = g.yearTotal;
+  // Name & Account Creation Date
+  if (g?.name) data.name = g.name;
+  else if (r?.name) data.name = r.name;
+
+  const createdAt = g?.createdAt || r?.createdAt || null;
+
+  // GraphQL / REST / Extended Stats status logging
+  sourceStatus.graphql = !TOKEN
+    ? 'SKIPPED (no token)'
+    : g ? 'LIVE' : `FAIL (${gqlRes.status === 'rejected' ? gqlRes.reason?.message : 'empty'})`;
+  sourceStatus.rest = r ? 'LIVE' : `FAIL (${restRes.status === 'rejected' ? restRes.reason?.message : 'empty'})`;
+  sourceStatus.extendedStats = e ? 'LIVE' : `FAIL (${extStatsRes.status === 'rejected' ? extStatsRes.reason?.message : 'empty'})`;
+
+  // Fresh-run merging (never Math.max against stale prevCache)
+  const liveFollowers = g?.followers ?? r?.followers;
+  if (typeof liveFollowers === 'number') data.stats.followers = liveFollowers;
+
+  const liveRepos = maxDefined(g?.repos, r?.repos);
+  if (liveRepos !== undefined) data.stats.repos = liveRepos;
+
+  const liveStars = maxDefined(g?.stars, r?.stars, e?.stars);
+  if (liveStars !== undefined) data.stats.stars = liveStars;
+
+  const liveCommits = maxDefined(g?.commits, e?.commits);
+  if (liveCommits !== undefined) data.stats.commits = liveCommits;
+
+  const livePrs = maxDefined(g?.prs, e?.prs);
+  if (livePrs !== undefined) data.stats.prs = livePrs;
+
+  const liveIssues = maxDefined(g?.issues, e?.issues);
+  if (liveIssues !== undefined) data.stats.issues = liveIssues;
+
+  const liveContributedTo = maxDefined(g?.contributedTo, e?.contributedTo);
+  if (liveContributedTo !== undefined) data.stats.contributedTo = liveContributedTo;
+
+  // Rank: prefer extended stats, otherwise compute dynamically from live stats
+  if (e?.rank) {
+    data.stats.rank = e.rank;
+    data.stats.rankPercent = e.rankPercent || rankToPercent(e.rank);
+  } else if (liveCommits !== undefined || livePrs !== undefined || liveStars !== undefined || liveFollowers !== undefined) {
+    const fallbackRank = computeFallbackRank(data.stats);
+    data.stats.rank = fallbackRank.rank;
+    data.stats.rankPercent = fallbackRank.rankPercent;
+  }
+
+  // Languages: top-langs -> GraphQL bytes -> REST primary language -> cache
+  if (l?.length) {
+    data.languages = l;
+    sourceStatus.languages = 'LIVE (top-langs)';
+  } else if (g?.languages?.length) {
+    data.languages = g.languages;
+    sourceStatus.languages = 'LIVE (graphql fallback)';
+  } else if (r?.languages?.length) {
+    data.languages = r.languages;
+    sourceStatus.languages = 'LIVE (rest fallback)';
+  } else {
+    sourceStatus.languages = langsRes.status === 'rejected' ? `CACHE (${langsRes.reason?.message})` : 'CACHE (empty)';
+  }
+
+  // Calendar: choose higher yearTotal between GraphQL and public HTML (ties -> GraphQL)
+  let chosenCalendar = null;
+  if (g?.calendarDays?.length && c?.days?.length) {
+    const gqlTotal = g.yearTotal ?? g.calendarDays.reduce((acc, d) => acc + Number(d.count || 0), 0);
+    const pubTotal = c.yearTotal ?? c.days.reduce((acc, d) => acc + Number(d.count || 0), 0);
+    if (pubTotal > gqlTotal) {
+      chosenCalendar = { days: c.days, yearTotal: pubTotal };
+      sourceStatus.calendar = 'LIVE (public HTML, higher total)';
+    } else {
+      chosenCalendar = { days: g.calendarDays, yearTotal: gqlTotal };
+      sourceStatus.calendar = 'LIVE (graphql)';
     }
-    if (g.createdAt) {
-      data.streak.totalRange = `${fmtDateShort(g.createdAt.slice(0, 10), true)} - Present`;
-    }
-    liveSuccesses++;
-  } else if (gqlRes.status === 'rejected') {
-    console.warn('[graphql] fallback:', gqlRes.reason?.message);
+  } else if (g?.calendarDays?.length) {
+    chosenCalendar = {
+      days: g.calendarDays,
+      yearTotal: g.yearTotal ?? g.calendarDays.reduce((acc, d) => acc + Number(d.count || 0), 0),
+    };
+    sourceStatus.calendar = 'LIVE (graphql)';
+  } else if (c?.days?.length) {
+    chosenCalendar = {
+      days: c.days,
+      yearTotal: c.yearTotal ?? c.days.reduce((acc, d) => acc + Number(d.count || 0), 0),
+    };
+    sourceStatus.calendar = 'LIVE (public HTML)';
+  } else {
+    sourceStatus.calendar = contribRes.status === 'rejected' ? `CACHE (${contribRes.reason?.message})` : 'CACHE (empty)';
   }
 
-  if (restRes.status === 'fulfilled' && restRes.value) {
-    const r = restRes.value;
-    data.name = r.name || data.name;
-    if (r.followers !== null) data.stats.followers = r.followers;
-    if (r.repos !== null) data.stats.repos = Math.max(data.stats.repos || 0, r.repos);
-    if (r.stars !== null) data.stats.stars = Math.max(data.stats.stars || 0, r.stars);
-    if (r.createdAt && !data.streak.totalRange) {
-      data.streak.totalRange = `${fmtDateShort(r.createdAt.slice(0, 10), true)} - Present`;
-    }
-    liveSuccesses++;
-  } else if (restRes.status === 'rejected') {
-    console.warn('[rest] fallback to cache:', restRes.reason?.message);
-  }
-
-  if (contribRes.status === 'fulfilled' && contribRes.value?.days?.length) {
-    if (!gqlRes.value?.calendarDays?.length || contribRes.value.days.length >= data.calendar.days.length) {
-      data.calendar.days = contribRes.value.days;
-      data.calendar.yearTotal = contribRes.value.yearTotal;
-    }
-    liveSuccesses++;
-  } else if (contribRes.status === 'rejected') {
-    console.warn('[contributions] fallback to cache:', contribRes.reason?.message);
-  }
-
-  if (extStatsRes.status === 'fulfilled' && extStatsRes.value) {
-    const e = extStatsRes.value;
-    if (e.commits !== undefined) data.stats.commits = Math.max(data.stats.commits || 0, e.commits);
-    if (e.prs !== undefined) data.stats.prs = Math.max(data.stats.prs || 0, e.prs);
-    if (e.stars !== undefined) data.stats.stars = Math.max(data.stats.stars || 0, e.stars);
-    if (e.issues !== undefined) data.stats.issues = Math.max(data.stats.issues || 0, e.issues);
-    if (e.contributedTo !== undefined) data.stats.contributedTo = Math.max(data.stats.contributedTo || 0, e.contributedTo);
-    if (e.rank) data.stats.rank = e.rank;
-    if (e.rankPercent) data.stats.rankPercent = e.rankPercent;
-    liveSuccesses++;
-  } else if (extStatsRes.status === 'rejected') {
-    console.warn('[extended-stats] fallback to cache:', extStatsRes.reason?.message);
-  }
-
-  if (langsRes.status === 'fulfilled' && langsRes.value?.length) {
-    data.languages = langsRes.value;
-    liveSuccesses++;
-  } else if (langsRes.status === 'rejected') {
-    console.warn('[top-langs] fallback to cache:', langsRes.reason?.message);
+  if (chosenCalendar) {
+    data.calendar.days = chosenCalendar.days;
+    const calMetricsNow = computeCalendarMetrics(chosenCalendar.days);
+    data.calendar.yearTotal = Math.max(calMetricsNow.yearTotal, chosenCalendar.yearTotal || 0);
+    data.calendar.activeDays = calMetricsNow.activeDays;
+    data.calendar.peakDay = calMetricsNow.peakDay;
   }
 
   const calMetrics = computeCalendarMetrics(data.calendar.days);
-  if (data.calendar.days.length > 0) {
-    data.calendar.yearTotal = Math.max(calMetrics.yearTotal, data.calendar.yearTotal || 0);
-    data.calendar.activeDays = calMetrics.activeDays;
-    data.calendar.peakDay = calMetrics.peakDay;
+
+  // Real-time Streak reconciliation (live calendar + streak-stats)
+  if (s) {
+    sourceStatus.streak = 'LIVE (streak-stats + calendar)';
+  } else if (chosenCalendar) {
+    sourceStatus.streak = 'LIVE (calendar fallback)';
+  } else {
+    sourceStatus.streak = streakRes.status === 'rejected' ? `CACHE (${streakRes.reason?.message})` : 'CACHE (empty)';
   }
 
-  if (streakRes.status === 'fulfilled' && streakRes.value) {
-    const s = streakRes.value;
-    if (s.totalContributions !== undefined) {
-      data.streak.totalContributions = Math.max(s.totalContributions, calMetrics.yearTotal || 0);
-    }
-    if (s.totalRange) data.streak.totalRange = s.totalRange;
-    if (s.currentStreak !== undefined) data.streak.currentStreak = s.currentStreak;
-    if (s.currentRange) data.streak.currentRange = s.currentRange;
-    if (s.longestStreak !== undefined) {
-      data.streak.longestStreak = Math.max(s.longestStreak, calMetrics.longestStreak || 0);
-    }
-    if (s.longestRange) data.streak.longestRange = s.longestRange;
-    liveSuccesses++;
-  } else {
-    if (streakRes.status === 'rejected') {
-      console.warn('[streak-stats] fallback to calendar/cache:', streakRes.reason?.message);
-    }
-    if (calMetrics.yearTotal > 0) {
-      data.streak.totalContributions = Math.max(data.streak.totalContributions || 0, calMetrics.yearTotal);
+  const liveTotalContribs = maxDefined(s?.totalContributions, chosenCalendar ? calMetrics.yearTotal : undefined);
+  if (liveTotalContribs !== undefined) data.streak.totalContributions = liveTotalContribs;
+
+  if (s?.totalRange) data.streak.totalRange = s.totalRange;
+  else if (createdAt && !data.streak.totalRange) {
+    data.streak.totalRange = `${fmtDateShort(createdAt.slice(0, 10), true)} - Present`;
+  }
+
+  if (chosenCalendar || s) {
+    const extCurr = typeof s?.currentStreak === 'number' ? s.currentStreak : -1;
+    if (chosenCalendar && calMetrics.currentStreak > extCurr) {
       data.streak.currentStreak = calMetrics.currentStreak;
       data.streak.currentRange = calMetrics.currentRange;
-      data.streak.longestStreak = Math.max(data.streak.longestStreak || 0, calMetrics.longestStreak);
-      if (!data.streak.longestRange) data.streak.longestRange = calMetrics.longestRange;
+    } else if (s && typeof s.currentStreak === 'number') {
+      data.streak.currentStreak = s.currentStreak;
+      data.streak.currentRange = s.currentRange || calMetrics.currentRange || '';
+    } else if (chosenCalendar) {
+      data.streak.currentStreak = calMetrics.currentStreak;
+      data.streak.currentRange = calMetrics.currentRange;
+    }
+    if (data.streak.currentStreak === 0) {
+      data.streak.currentRange = 'Start Today';
+    }
+
+    const extLong = typeof s?.longestStreak === 'number' ? s.longestStreak : 0;
+    if (chosenCalendar && calMetrics.longestStreak >= extLong && calMetrics.longestStreak > 0) {
+      data.streak.longestStreak = calMetrics.longestStreak;
+      data.streak.longestRange = calMetrics.longestRange || s?.longestRange || '';
+    } else if (s && typeof s.longestStreak === 'number') {
+      data.streak.longestStreak = s.longestStreak;
+      data.streak.longestRange = s.longestRange || calMetrics.longestRange || '';
     }
   }
 
-  if (liveSuccesses === 0 && !data.updatedAt) {
+  const liveSuccessCount = [viewsRes.value > 0 && viewsRes.status === 'fulfilled', g, r, c, e, l, s].filter(Boolean).length;
+  if (liveSuccessCount === 0 && !prevCache.updatedAt) {
     throw new Error('All live GitHub telemetry sources failed and no cache exists.');
   }
 
-  data.updatedAt = new Date().toISOString();
+  // Change-aware updatedAt (avoids noisy timestamp-only commits)
+  const changed = !prevCache.updatedAt || telemetrySnapshot(data) !== telemetrySnapshot(prevCache);
+  data.updatedAt = changed ? new Date().toISOString() : prevCache.updatedAt;
+
+  // Render & self-verify all 4 SVGs before writing anything to disk
+  const profileViewsSvg = assertValidSvg('profile-views.svg', renderProfileViewsSvg(data));
+  const githubStatsSvg = assertValidSvg('github-stats.svg', renderStatsSvg(data));
+  const githubTrophiesSvg = assertValidSvg('github-trophies.svg', renderTrophiesSvg(data));
+  const contributionGraphSvg = assertValidSvg('contribution-graph.svg', renderContributionGraphSvg(data));
 
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.mkdir(ASSETS_DIR, { recursive: true });
 
   await Promise.all([
     fs.writeFile(CACHE_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8'),
-    fs.writeFile(path.join(ASSETS_DIR, 'profile-views.svg'), renderProfileViewsSvg(data), 'utf8'),
-    fs.writeFile(path.join(ASSETS_DIR, 'github-stats.svg'), renderStatsSvg(data), 'utf8'),
-    fs.writeFile(path.join(ASSETS_DIR, 'github-trophies.svg'), renderTrophiesSvg(data), 'utf8'),
-    fs.writeFile(path.join(ASSETS_DIR, 'contribution-graph.svg'), renderContributionGraphSvg(data), 'utf8'),
+    fs.writeFile(path.join(ASSETS_DIR, 'profile-views.svg'), profileViewsSvg, 'utf8'),
+    fs.writeFile(path.join(ASSETS_DIR, 'github-stats.svg'), githubStatsSvg, 'utf8'),
+    fs.writeFile(path.join(ASSETS_DIR, 'github-trophies.svg'), githubTrophiesSvg, 'utf8'),
+    fs.writeFile(path.join(ASSETS_DIR, 'contribution-graph.svg'), contributionGraphSvg, 'utf8'),
   ]);
 
-  console.log(`Generated futuristic HUD SVGs for @${USERNAME} (${liveSuccesses} live sources):`);
-  console.log(`  Views: ${data.profileViews} | Commits: ${data.stats.commits} | PRs: ${data.stats.prs} | Stars: ${data.stats.stars} | Rank: ${data.stats.rank}`);
-  console.log(`  Streak: ${data.streak.currentStreak} current / ${data.streak.longestStreak} longest / ${data.streak.totalContributions} total`);
-  console.log(`  Languages: ${data.languages.map((l) => `${l.name} ${l.pct}%`).join(', ')}`);
+  console.log(`Generated futuristic HUD SVGs for @${USERNAME} (${liveSuccessCount} live sources, changed=${changed}):`);
+  for (const [k, v] of Object.entries(sourceStatus)) {
+    console.log(`  [source:${k}] ${v}`);
+  }
+  console.log(`  Views: ${data.profileViews} | Commits: ${data.stats.commits} | PRs: ${data.stats.prs} | Stars: ${data.stats.stars} | Repos: ${data.stats.repos} | Followers: ${data.stats.followers} | Rank: ${data.stats.rank}`);
+  console.log(`  Streak: ${data.streak.currentStreak} current (${data.streak.currentRange}) / ${data.streak.longestStreak} longest (${data.streak.longestRange}) / ${data.streak.totalContributions} total`);
+  console.log(`  Languages: ${data.languages.map((lang) => `${lang.name} ${lang.pct}%`).join(', ')}`);
   console.log(`  Calendar: ${data.calendar.days.length} days, yearTotal=${data.calendar.yearTotal}, active=${data.calendar.activeDays}, peak=${data.calendar.peakDay.count} (${data.calendar.peakDay.date})`);
 }
 

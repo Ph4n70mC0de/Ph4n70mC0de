@@ -8,6 +8,16 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/generate-telemetry.mjs'
+      - '.github/workflows/update-telemetry.yml'
+
+concurrency:
+  group: update-telemetry
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -26,12 +36,20 @@ jobs:
 
       - name: Generate futuristic HUD SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           GITHUB_USERNAME: Ph4n70mC0de
         run: node scripts/generate-telemetry.mjs
 
       - name: Commit and push updated telemetry assets
         run: |
+          if git diff --quiet -- assets/profile-views.svg \
+                                 assets/github-stats.svg \
+                                 assets/github-trophies.svg \
+                                 assets/contribution-graph.svg; then
+            echo "No telemetry SVG changes to commit."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/telemetry-cache.json \
@@ -39,9 +57,6 @@ jobs:
                   assets/github-stats.svg \
                   assets/github-trophies.svg \
                   assets/contribution-graph.svg
-          if git diff --cached --quiet; then
-            echo "No telemetry changes to commit."
-          else
-            git commit -m "chore(telemetry): refresh futuristic profile HUD SVGs"
-            git push
-          fi
+          git commit -m "chore(telemetry): refresh futuristic profile HUD SVGs"
+          git pull --rebase --autostash origin main
+          git push

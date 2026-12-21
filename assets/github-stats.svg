@@ -188,7 +188,7 @@
     <rect x="630" y="101" width="516" height="1" fill="#6d28d9" opacity="0.5"/>
 
     <!-- Column 1: Total Contributions -->
-    <text x="704" y="170" text-anchor="middle" class="sk-num" filter="url(#glowSm)">1,127</text>
+    <text x="704" y="170" text-anchor="middle" class="sk-num" filter="url(#glowSm)">1,128</text>
     <text x="704" y="196" text-anchor="middle" class="sk-lbl">TOTAL CONTRIBS</text>
     <text x="704" y="218" text-anchor="middle" class="sk-date">Feb 6, 2025 - Present</text>
 
