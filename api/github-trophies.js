@@ -34,6 +34,7 @@ module.exports = async function handler(req, res) {
       needProfileMeta: true,
       needStreak: true,
       needCalendar: true,
+      needIssues: false,
       useRemoteFallback: true,
     });
     const svg = assertValidSvg('github-trophies.svg', renderTrophiesSvg(data));
