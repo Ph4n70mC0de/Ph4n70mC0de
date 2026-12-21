@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/profile-views.svg" alt="Profile Views" width="100%" />
+  <img src="https://raw.githubusercontent.com/Ph4n70mC0de/Ph4n70mC0de/telemetry-assets/assets/profile-views.svg" alt="Profile Views" width="100%" />
   <img src="https://komarev.com/ghpvc/?username=Ph4n70mC0de&style=pixel" alt="" width="1" height="1" />
 </p>
 
@@ -34,7 +34,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/github-stats.svg" alt="GitHub Stats &amp; Telemetry" width="100%" />
+  <img src="https://raw.githubusercontent.com/Ph4n70mC0de/Ph4n70mC0de/telemetry-assets/assets/github-stats.svg" alt="GitHub Stats &amp; Telemetry" width="100%" />
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/github-trophies.svg" alt="GitHub Trophies" width="100%" />
+  <img src="https://raw.githubusercontent.com/Ph4n70mC0de/Ph4n70mC0de/telemetry-assets/assets/github-trophies.svg" alt="GitHub Trophies" width="100%" />
 </p>
 
 <p align="center">
@@ -70,7 +70,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/contribution-graph.svg" alt="Contribution Graph — 3D Wave" width="100%" />
+  <img src="https://raw.githubusercontent.com/Ph4n70mC0de/Ph4n70mC0de/telemetry-assets/assets/contribution-graph.svg" alt="Contribution Graph — 3D Wave" width="100%" />
 </p>
 
 <p align="center">
