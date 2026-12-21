@@ -1,9 +1,9 @@
 NOTICE OF COPYRIGHT AND PROPRIETARY OWNERSHIP
 
-Owner: Jonny Candes (@Ph4n70mC0de)
-Year: 2026
-Status: All Rights Reserved - No Reuse Permitted
-License: Proprietary (see [LICENSE](./LICENSE))
+- **Owner:** Jonny Candes (@Ph4n70mC0de)
+- **Year:** 2026
+- **Status:** All Rights Reserved - No Reuse Permitted
+- **License:** Proprietary (see [LICENSE](./LICENSE))
 
 The futuristic animated GitHub profile design, visual layout, HUD aesthetics,
 CSS/SVG animations, and all original assets in this repository are exclusively
@@ -30,5 +30,3 @@ This design is exclusive to my personal GitHub profile (@Ph4n70mC0de), so no
 permission is granted to copy, reuse, hotlink, modify, adapt, redistribute,
 or incorporate any part of this work into another GitHub profile, website,
 template, or project.
-
-See [LICENSE](./LICENSE) for full terms and enforcement details.
