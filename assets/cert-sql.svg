@@ -1,5 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 116" width="380" height="116" role="img" aria-label="HackerRank SQL Advanced Skill Certification">
-  <title>SQL Advanced — Skill Certification</title>
+  <title>SQL Advanced &#x2014; Skill Certification</title>
+  <desc>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited.</desc>
   <defs>
     <style>
       .pulse { stroke-dasharray: 65 360; animation: flow 4.4s linear -2.2s infinite; }

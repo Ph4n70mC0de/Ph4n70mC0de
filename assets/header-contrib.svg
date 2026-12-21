@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54" role="img" aria-label="06 // Contribution Graph — 3D Wave">
-  <title>06 // Contribution Graph — 3D Wave</title>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54" role="img" aria-label="06 // Contribution Graph &#x2014; 3D Wave">
+  <title>06 // Contribution Graph &#x2014; 3D Wave</title>
+  <desc>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited.</desc>
   <defs>
     <style>
       .pulse { stroke-dasharray: 110 990; animation: flow 4.3s linear -2s infinite; }
@@ -36,7 +39,7 @@
     <polygon points="48,20 58,20 50,34 40,34" class="chev-2"/>
     <polygon points="64,20 74,20 66,34 56,34" class="chev-3"/>
   </g>
-  <text x="88" y="32" class="lbl">06 // CONTRIBUTION GRAPH — 3D WAVE</text>
+  <text x="88" y="32" class="lbl">06 // CONTRIBUTION GRAPH &#x2014; 3D WAVE</text>
   <circle cx="1032" cy="27" r="3" fill="#38bdf8" filter="url(#g)" class="dot"/>
   <text x="1043" y="31" class="tag">34 WEEKS</text>
   <g fill="#c084fc">

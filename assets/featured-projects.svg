@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 325" width="1200" height="325" role="img" aria-label="Featured Projects — Active Sectors">
-  <title>08 // Featured Projects — Active Sectors</title>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 325" width="1200" height="325" role="img" aria-label="Featured Projects &#x2014; Active Sectors">
+  <title>08 // Featured Projects &#x2014; Active Sectors</title>
+  <desc>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited.</desc>
   <defs>
     <style>
       .pulse-top { stroke-dasharray: 110 990; animation: flow 4.7s linear infinite; }
@@ -91,7 +94,7 @@
       <polygon points="60,24 70,24 62,36 52,36" class="chev-2"/>
       <polygon points="76,24 86,24 78,36 68,36" class="chev-3"/>
     </g>
-    <text x="98" y="34" class="hdr-label">08 // FEATURED PROJECTS — ACTIVE SECTORS</text>
+    <text x="98" y="34" class="hdr-label">08 // FEATURED PROJECTS &#x2014; ACTIVE SECTORS</text>
     <circle cx="1072" cy="30" r="3" fill="#38bdf8" filter="url(#glowSm)" class="dot-live"/>
     <text x="1082" y="34" class="hdr-tag">ACTIVE</text>
     <rect x="36" y="48" width="1128" height="1.6" fill="url(#lineGrad)"/>
