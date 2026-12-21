@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 18" width="1200" height="18" role="presentation" aria-hidden="true">
+  <defs>
+    <style>
+      .pulse-left {
+        animation: shootLeft 3.4s ease-in-out infinite;
+      }
+      .pulse-right {
+        animation: shootRight 3.4s ease-in-out infinite;
+      }
+      .core-diamond {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: coreBreath 2.6s ease-in-out infinite;
+      }
+      @keyframes shootLeft {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 0.95; }
+        75% { opacity: 0.8; }
+        100% { transform: translateX(-540px); opacity: 0; }
+      }
+      @keyframes shootRight {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 0.95; }
+        75% { opacity: 0.8; }
+        100% { transform: translateX(540px); opacity: 0; }
+      }
+      @keyframes coreBreath {
+        0%, 100% { opacity: 0.65; transform: scale(0.88); }
+        50% { opacity: 1; transform: scale(1.16); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+
+    <linearGradient id="divTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.88"/>
+      <stop offset="78%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="packetL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="packetR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="divClip">
+      <rect x="0" y="0" width="1200" height="18"/>
+    </clipPath>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#divClip)">
+    <!-- Base Track -->
+    <rect x="40" y="8.2" width="1120" height="1.6" rx="0.8" fill="url(#divTrack)"/>
+
+    <!-- Tiny HUD End Caps -->
+    <polygon points="36,9 46,4 52,4 42,9 52,14 46,14" fill="#7c3aed" fill-opacity="0.6"/>
+    <polygon points="1164,9 1154,4 1148,4 1158,9 1148,14 1154,14" fill="#7c3aed" fill-opacity="0.6"/>
+
+    <!-- Inner Framing Chevrons -->
+    <line x1="560" y1="9" x2="572" y2="3" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="560" y1="9" x2="572" y2="15" stroke="#a855f7" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="640" y1="9" x2="628" y2="3" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="640" y1="9" x2="628" y2="15" stroke="#a855f7" stroke-width="1" stroke-opacity="0.45"/>
+
+    <!-- Outward Traveling Cyan-Violet Energy Packets -->
+    <rect x="520" y="7.8" width="80" height="2.4" rx="1.2" fill="url(#packetL)" filter="url(#glow)" class="pulse-left"/>
+    <rect x="600" y="7.8" width="80" height="2.4" rx="1.2" fill="url(#packetR)" filter="url(#glow)" class="pulse-right"/>
+
+    <!-- Pulsing Center Diamond Core -->
+    <g class="core-diamond" filter="url(#glow)">
+      <polygon points="600,3 607,9 600,15 593,9" fill="#a855f7" stroke="#e9d5ff" stroke-width="1"/>
+      <circle cx="600" cy="9" r="1.8" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>
