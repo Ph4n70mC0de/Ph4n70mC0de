@@ -27,9 +27,11 @@ module.exports = async function handler(req, res) {
     return res.status(405).send('Method Not Allowed');
   }
 
+  const requestUserAgent = (req.headers && req.headers['user-agent']) || '';
   const { data } = await collectTelemetry({
     needViews: true,
     useRemoteFallback: true,
+    requestUserAgent,
   });
   const svg = assertValidSvg('profile-views.svg', renderProfileViewsSvg(data));
   setNoCacheSvgHeaders(res);
