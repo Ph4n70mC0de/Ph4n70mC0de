@@ -2,6 +2,11 @@
 <!-- Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 345" width="1200" height="345" role="img" aria-label="Current Focus &#x2014; Live Telemetry Progress">
   <title>07 // Current Focus &#x2014; Live Telemetry</title>
+  <metadata>
+    <copyright>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved.</copyright>
+    <author>Jonny Candes (@Ph4n70mC0de)</author>
+    <license>Proprietary - All Rights Reserved. Unauthorized copying, reuse, modification, or redistribution is strictly prohibited. See LICENSE.</license>
+  </metadata>
   <desc>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited.</desc>
   <defs>
     <style>

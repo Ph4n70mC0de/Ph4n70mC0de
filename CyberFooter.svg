@@ -2,6 +2,12 @@
 <!-- Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, reuse, modification, or redistribution is strictly prohibited. See LICENSE. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" role="img" aria-label="Jonny Candes &#x2014; Open to collaborating on useful open-source and software projects.">
   <title>Jonny Candes &#x2014; Collaboration Footer</title>
+  <metadata>
+    <copyright>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved.</copyright>
+    <author>Jonny Candes (@Ph4n70mC0de)</author>
+    <license>Proprietary - All Rights Reserved. Unauthorized copying, reuse, modification, or redistribution is strictly prohibited. See LICENSE.</license>
+  </metadata>
+  <desc>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, reuse, modification, or redistribution is strictly prohibited. See LICENSE.</desc>
   <defs>
     <style>
       .top-pulse {

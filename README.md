@@ -1,3 +1,9 @@
+<!--
+  Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved.
+  Proprietary futuristic profile layout and animated SVG design.
+  Unauthorized copying, reuse, hotlinking, modification, or redistribution is strictly prohibited.
+  See LICENSE and NOTICE for full terms.
+-->
 <p align="center">
   <img src="./OfficialBanner.svg" alt="Jonny Candes — Futuristic Animated Banner" width="100%" />
 </p>
