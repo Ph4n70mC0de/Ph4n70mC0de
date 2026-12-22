@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 62" width="1200" height="62" role="img" aria-label="Profile Views &#x2014; 4,464">
-  <title>Profile Views — 4,464</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 62" width="1200" height="62" role="img" aria-label="Profile Views &#x2014; 4,466">
+  <title>Profile Views — 4,466</title>
   <metadata>
     <copyright>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved.</copyright>
     <author>Jonny Candes (@Ph4n70mC0de)</author>
@@ -129,7 +129,7 @@
       <polygon points="435,10 495,10 475,52 415,52" fill="url(#sheenGrad)" class="sheen"/>
     </g>
     <polygon points="485,10 715,10 725,20 725,42 715,52 485,52 475,42 475,20" fill="none" stroke="url(#pillBorder)" stroke-width="1.5" filter="url(#glowSm)"/>
-    <text x="582" y="38" text-anchor="end" class="count-num">4,464</text>
+    <text x="582" y="38" text-anchor="end" class="count-num">4,466</text>
     <line x1="596" y1="20" x2="596" y2="42" stroke="#6d28d9" stroke-width="1.2"/>
     <text x="610" y="35" class="count-tag">VIEWS</text>
 
