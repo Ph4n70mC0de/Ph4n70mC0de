@@ -1,47 +1,47 @@
 {
   "username": "Ph4n70mC0de",
   "name": "Jonny Candes",
-  "updatedAt": "2026-12-22T22:46:45.783Z",
-  "profileViews": 4519,
+  "updatedAt": "2026-12-23T04:58:21.909Z",
+  "profileViews": 4546,
   "stats": {
-    "commits": 923,
+    "commits": 956,
     "prs": 210,
     "stars": 2,
     "contributedTo": 15,
     "issues": 0,
-    "repos": 12,
+    "repos": 11,
     "followers": 8,
     "rank": "B",
     "rankPercent": 58
   },
   "streak": {
-    "totalContributions": 1150,
+    "totalContributions": 1165,
     "totalRange": "Feb 6, 2025 - Present",
-    "currentStreak": 2,
-    "currentRange": "Dec 21 - Dec 22",
+    "currentStreak": 3,
+    "currentRange": "Dec 21 - Dec 23",
     "longestStreak": 8,
     "longestRange": "May 11 - May 18"
   },
   "languages": [
     {
       "name": "TypeScript",
-      "pct": 78.56
-    },
-    {
-      "name": "JavaScript",
-      "pct": 8.57
+      "pct": 84.06
     },
     {
       "name": "Python",
-      "pct": 7.62
+      "pct": 8.15
     },
     {
-      "name": "HTML",
-      "pct": 2.7
+      "name": "JavaScript",
+      "pct": 7.36
     },
     {
       "name": "CSS",
-      "pct": 2.49
+      "pct": 0.21
+    },
+    {
+      "name": "HTML",
+      "pct": 0.14
     },
     {
       "name": "Dockerfile",
@@ -53,8 +53,8 @@
     }
   ],
   "calendar": {
-    "yearTotal": 1150,
-    "activeDays": 88,
+    "yearTotal": 1165,
+    "activeDays": 89,
     "peakDay": {
       "date": "2026-09-28",
       "count": 73
@@ -1893,6 +1893,11 @@
       {
         "date": "2026-12-22",
         "count": 11,
+        "level": 1
+      },
+      {
+        "date": "2026-12-23",
+        "count": 15,
         "level": 1
       }
     ]
