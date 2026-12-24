@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved. Unauthorized copying, modification, or reuse of this design is strictly prohibited. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 385" width="1200" height="385" role="img" aria-label="Tech Stack &#x2014; 25 Technologies across Languages, Frontend and UI, Backend and Databases, and AI/ML and Tools">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 425" width="1200" height="425" role="img" aria-label="Tech Stack &#x2014; 30 Technologies across Languages, Frontend and UI, Backend and Databases, and AI/ML and Tools">
   <title>02 // Tech Stack &#x2014; Arsenal Matrix</title>
   <metadata>
     <copyright>Copyright (c) 2026 Jonny Candes (@Ph4n70mC0de). All Rights Reserved.</copyright>
@@ -76,7 +76,7 @@
       <path d="M14 0 L28 8.1 L28 24.2 L14 32.3 L0 24.2 L0 8.1 Z M14 32.3 L14 48.5" fill="none" stroke="#8b5cf6" stroke-width="0.6" stroke-opacity="0.14"/>
     </pattern>
     <clipPath id="panelClip">
-      <polygon points="22,0 1178,0 1200,22 1200,363 1178,385 22,385 0,363 0,22"/>
+      <polygon points="22,0 1178,0 1200,22 1200,403 1178,425 22,425 0,403 0,22"/>
     </clipPath>
     <filter id="glowSm" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="2.1" result="b"/>
@@ -85,22 +85,22 @@
   </defs>
 
   <g clip-path="url(#panelClip)">
-    <rect width="1200" height="385" fill="url(#bg)"/>
-    <rect width="1200" height="385" fill="url(#ambientTR)"/>
-    <rect width="1200" height="385" fill="url(#ambientBL)"/>
-    <rect width="1200" height="385" fill="url(#hex)"/>
-    <polygon points="-160,0 -30,0 -110,385 -240,385" fill="url(#sheenGrad)" class="sheen"/>
+    <rect width="1200" height="425" fill="url(#bg)"/>
+    <rect width="1200" height="425" fill="url(#ambientTR)"/>
+    <rect width="1200" height="425" fill="url(#ambientBL)"/>
+    <rect width="1200" height="425" fill="url(#hex)"/>
+    <polygon points="-160,0 -30,0 -110,425 -240,425" fill="url(#sheenGrad)" class="sheen"/>
 
     <!-- Frame & Traveling Pulses -->
-    <polygon points="22,1 1178,1 1199,22 1199,363 1178,384 22,384 1,363 1,22" fill="none" stroke="#4c1d95" stroke-width="1.5" stroke-opacity="0.72"/>
+    <polygon points="22,1 1178,1 1199,22 1199,403 1178,424 22,424 1,403 1,22" fill="none" stroke="#4c1d95" stroke-width="1.5" stroke-opacity="0.72"/>
     <path d="M 36 1 L 1164 1" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" filter="url(#glowSm)" class="pulse-top"/>
-    <path d="M 36 384 L 1164 384" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" filter="url(#glowSm)" class="pulse-bot"/>
+    <path d="M 36 424 L 1164 424" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" filter="url(#glowSm)" class="pulse-bot"/>
 
     <g fill="none" stroke="#a855f7" stroke-width="1.8" stroke-opacity="0.75">
       <polyline points="14,34 14,14 34,14"/>
       <polyline points="1166,14 1186,14 1186,34"/>
-      <polyline points="14,351 14,371 34,371"/>
-      <polyline points="1166,371 1186,371 1186,351"/>
+      <polyline points="14,391 14,411 34,411"/>
+      <polyline points="1166,411 1186,411 1186,391"/>
     </g>
 
     <!-- Header Bar -->
@@ -110,7 +110,7 @@
       <polygon points="76,24 86,24 78,36 68,36" class="chev-3"/>
     </g>
     <text x="98" y="34" class="hdr-label">02 // TECH STACK &#x2014; ARSENAL MATRIX</text>
-    <text x="1032" y="34" class="hdr-tag">25 MODULES</text>
+    <text x="1032" y="34" class="hdr-tag">30 MODULES</text>
     <g fill="#c084fc">
       <rect x="1136" y="23" width="3" height="12" rx="1" class="eq-1"/>
       <rect x="1142" y="23" width="3" height="12" rx="1" fill="#38bdf8" class="eq-2"/>
@@ -154,12 +154,12 @@
       <rect x="838" y="162" width="90" height="30" rx="6" fill="#0d0620" stroke="#F24E1E" stroke-width="1.3"/><circle cx="855" cy="177" r="4" fill="#F24E1E" class="dot-d"/><text x="867" y="181.5" class="pill-text">Figma</text>
     </g>
 
-    <!-- ============ CARD 3: BACKEND & DATABASES (7) ============ -->
+    <!-- ============ CARD 3: BACKEND & DATABASES (8) ============ -->
     <g>
-      <polygon points="48,224 576,224 588,236 588,364 576,364 36,364 36,236" fill="url(#cardBg)" stroke="#6d28d9" stroke-width="1.2" stroke-opacity="0.72"/>
+      <polygon points="48,224 576,224 588,236 588,404 576,404 36,404 36,236" fill="url(#cardBg)" stroke="#6d28d9" stroke-width="1.2" stroke-opacity="0.72"/>
       <rect x="36" y="236" width="3.2" height="22" fill="#a855f7"/>
       <text x="54" y="252" class="cat-title">BACKEND &amp; DATABASES</text>
-      <text x="542" y="252" class="cat-count">[07]</text>
+      <text x="542" y="252" class="cat-count">[08]</text>
       <rect x="54" y="262" width="514" height="1" fill="#4c1d95" opacity="0.7"/>
       <!-- Row 1 -->
       <rect x="54" y="278" width="98" height="30" rx="6" fill="#0d0620" stroke="#339933" stroke-width="1.3"/><circle cx="71" cy="293" r="4" fill="#4ade80" class="dot-c"/><text x="83" y="297.5" class="pill-text">Node.js</text>
@@ -170,23 +170,29 @@
       <rect x="54" y="318" width="94" height="30" rx="6" fill="#0d0620" stroke="#4479A1" stroke-width="1.3"/><circle cx="71" cy="333" r="4" fill="#38bdf8" class="dot-c"/><text x="83" y="337.5" class="pill-text">MySQL</text>
       <rect x="158" y="318" width="88" height="30" rx="6" fill="#0d0620" stroke="#38bdf8" stroke-width="1.3"/><circle cx="175" cy="333" r="4" fill="#38bdf8" class="dot-d"/><text x="187" y="337.5" class="pill-text">SQLite</text>
       <rect x="256" y="318" width="110" height="30" rx="6" fill="#0d0620" stroke="#3ECF8E" stroke-width="1.3"/><circle cx="273" cy="333" r="4" fill="#3ECF8E" class="dot-a"/><text x="285" y="337.5" class="pill-text">Supabase</text>
+      <rect x="376" y="318" width="96" height="30" rx="6" fill="#0d0620" stroke="#009688" stroke-width="1.3"/><circle cx="393" cy="333" r="4" fill="#2dd4bf" class="dot-b"/><text x="405" y="337.5" class="pill-text">FastAPI</text>
     </g>
 
-    <!-- ============ CARD 4: AI / ML & TOOLS (6) ============ -->
+    <!-- ============ CARD 4: AI / ML & TOOLS (10) ============ -->
     <g>
-      <polygon points="624,224 1152,224 1164,236 1164,364 1152,364 612,364 612,236" fill="url(#cardBg)" stroke="#6d28d9" stroke-width="1.2" stroke-opacity="0.72"/>
+      <polygon points="624,224 1152,224 1164,236 1164,404 1152,404 612,404 612,236" fill="url(#cardBg)" stroke="#6d28d9" stroke-width="1.2" stroke-opacity="0.72"/>
       <rect x="612" y="236" width="3.2" height="22" fill="#38bdf8"/>
       <text x="630" y="252" class="cat-title">AI / ML &amp; TOOLS</text>
-      <text x="1118" y="252" class="cat-count">[06]</text>
+      <text x="1118" y="252" class="cat-count">[10]</text>
       <rect x="630" y="262" width="514" height="1" fill="#4c1d95" opacity="0.7"/>
       <!-- Row 1 -->
       <rect x="630" y="278" width="122" height="30" rx="6" fill="#0d0620" stroke="#FF6F00" stroke-width="1.3"/><circle cx="647" cy="293" r="4" fill="#FF6F00" class="dot-b"/><text x="659" y="297.5" class="pill-text">TensorFlow</text>
       <rect x="762" y="278" width="100" height="30" rx="6" fill="#0d0620" stroke="#EE4C2C" stroke-width="1.3"/><circle cx="779" cy="293" r="4" fill="#EE4C2C" class="dot-c"/><text x="791" y="297.5" class="pill-text">PyTorch</text>
-      <rect x="872" y="278" width="146" height="30" rx="6" fill="#0d0620" stroke="#2088FF" stroke-width="1.3"/><circle cx="889" cy="293" r="4" fill="#38bdf8" class="dot-d"/><text x="901" y="297.5" class="pill-text">GitHub Actions</text>
+      <rect x="872" y="278" width="96" height="30" rx="6" fill="#0d0620" stroke="#10A37F" stroke-width="1.3"/><circle cx="889" cy="293" r="4" fill="#10A37F" class="dot-d"/><text x="901" y="297.5" class="pill-text">OpenAI</text>
+      <rect x="978" y="278" width="70" height="30" rx="6" fill="#0d0620" stroke="#F05032" stroke-width="1.3"/><circle cx="995" cy="293" r="4" fill="#F05032" class="dot-a"/><text x="1007" y="297.5" class="pill-text">Git</text>
       <!-- Row 2 -->
-      <rect x="630" y="318" width="88" height="30" rx="6" fill="#0d0620" stroke="#a855f7" stroke-width="1.3"/><circle cx="647" cy="333" r="4" fill="#f5f3ff" class="dot-a"/><text x="659" y="337.5" class="pill-text">Vercel</text>
-      <rect x="728" y="318" width="104" height="30" rx="6" fill="#0d0620" stroke="#FF6C37" stroke-width="1.3"/><circle cx="745" cy="333" r="4" fill="#FF6C37" class="dot-b"/><text x="757" y="337.5" class="pill-text">Postman</text>
-      <rect x="842" y="318" width="102" height="30" rx="6" fill="#0d0620" stroke="#007ACC" stroke-width="1.3"/><circle cx="859" cy="333" r="4" fill="#38bdf8" class="dot-c"/><text x="871" y="337.5" class="pill-text">VS Code</text>
+      <rect x="630" y="318" width="94" height="30" rx="6" fill="#0d0620" stroke="#2496ED" stroke-width="1.3"/><circle cx="647" cy="333" r="4" fill="#2496ED" class="dot-b"/><text x="659" y="337.5" class="pill-text">Docker</text>
+      <rect x="734" y="318" width="78" height="30" rx="6" fill="#0d0620" stroke="#FF9900" stroke-width="1.3"/><circle cx="751" cy="333" r="4" fill="#FF9900" class="dot-c"/><text x="763" y="337.5" class="pill-text">AWS</text>
+      <rect x="822" y="318" width="146" height="30" rx="6" fill="#0d0620" stroke="#2088FF" stroke-width="1.3"/><circle cx="839" cy="333" r="4" fill="#38bdf8" class="dot-d"/><text x="851" y="337.5" class="pill-text">GitHub Actions</text>
+      <rect x="978" y="318" width="88" height="30" rx="6" fill="#0d0620" stroke="#a855f7" stroke-width="1.3"/><circle cx="995" cy="333" r="4" fill="#f5f3ff" class="dot-a"/><text x="1007" y="337.5" class="pill-text">Vercel</text>
+      <!-- Row 3 -->
+      <rect x="630" y="358" width="104" height="30" rx="6" fill="#0d0620" stroke="#FF6C37" stroke-width="1.3"/><circle cx="647" cy="373" r="4" fill="#FF6C37" class="dot-b"/><text x="659" y="377.5" class="pill-text">Postman</text>
+      <rect x="744" y="358" width="102" height="30" rx="6" fill="#0d0620" stroke="#007ACC" stroke-width="1.3"/><circle cx="761" cy="373" r="4" fill="#38bdf8" class="dot-c"/><text x="773" y="377.5" class="pill-text">VS Code</text>
     </g>
   </g>
 </svg>

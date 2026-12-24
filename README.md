@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/tech-stack.svg" alt="Tech Stack — 25 Technologies" width="100%" />
+  <img src="./assets/tech-stack.svg" alt="Tech Stack — 30 Technologies" width="100%" />
 </p>
 
 <p align="center">
