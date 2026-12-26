@@ -1,7 +1,7 @@
 {
   "username": "Ph4n70mC0de",
   "name": "Jonny Candes",
-  "updatedAt": "2026-12-25T04:51:35.373Z",
+  "updatedAt": "2026-12-26T04:48:51.609Z",
   "profileViews": 4625,
   "stats": {
     "commits": 990,
@@ -17,8 +17,8 @@
   "streak": {
     "totalContributions": 1200,
     "totalRange": "Feb 6, 2025 - Present",
-    "currentStreak": 4,
-    "currentRange": "Dec 21 - Dec 24",
+    "currentStreak": 0,
+    "currentRange": "Start Today",
     "longestStreak": 8,
     "longestRange": "May 11 - May 18"
   },
@@ -1907,6 +1907,11 @@
       },
       {
         "date": "2026-12-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-26",
         "count": 0,
         "level": 0
       }
