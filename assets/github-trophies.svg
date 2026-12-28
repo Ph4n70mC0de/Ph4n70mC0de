@@ -227,7 +227,7 @@
       <!-- Progress Ring + Vector Icon -->
       <circle cx="87" cy="60" r="26" fill="#0a0317" stroke="#2e1065" stroke-width="3.6"/>
       <circle cx="87" cy="60" r="26" fill="none" stroke="#34d399" stroke-width="3.6" stroke-linecap="round"
-        stroke-dasharray="163.36" stroke-dashoffset="32.67" transform="rotate(-90 87 60)" filter="url(#glowSm)"/>
+        stroke-dasharray="163.36" stroke-dashoffset="16.34" transform="rotate(-90 87 60)" filter="url(#glowSm)"/>
       <g transform="translate(87, 60)"><circle cx="0" cy="-6" r="3" fill="none" stroke="#34d399" stroke-width="1.7"/><circle cx="-7" cy="6" r="2.6" fill="none" stroke="#34d399" stroke-width="1.7"/><circle cx="7" cy="6" r="2.6" fill="none" stroke="#34d399" stroke-width="1.7"/><line x1="-1.5" y1="-3.3" x2="-5.5" y2="3.7" stroke="#34d399" stroke-width="1.4"/><line x1="1.5" y1="-3.3" x2="5.5" y2="3.7" stroke="#34d399" stroke-width="1.4"/><line x1="-4.4" y1="6" x2="4.4" y2="6" stroke="#34d399" stroke-width="1.4"/></g>
 
       <!-- Rank Pill -->
@@ -236,11 +236,11 @@
 
       <text x="87" y="118" text-anchor="middle" class="pod-cat">FOLLOWERS</text>
       <text x="87" y="135" text-anchor="middle" class="pod-title">FIRST NODE</text>
-      <text x="87" y="152" text-anchor="middle" class="pod-metric" fill="#34d399">8 NODES</text>
+      <text x="87" y="152" text-anchor="middle" class="pod-metric" fill="#34d399">9 NODES</text>
 
       <!-- Mini Tier Progress Bar -->
       <rect x="18" y="162" width="138" height="4" rx="2" fill="#1a0b33"/>
-      <rect x="18" y="162" width="110" height="4" rx="2" fill="#34d399" filter="url(#glowSm)"/>
+      <rect x="18" y="162" width="124" height="4" rx="2" fill="#34d399" filter="url(#glowSm)"/>
     </g>
 
     <!-- Pod 06: STARS -->
